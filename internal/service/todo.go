@@ -22,19 +22,16 @@ const (
 	defaultPageSize = 20
 )
 
-// TodoService is a todo service.
 type TodoService struct {
 	v1.UnimplementedTodoServiceServer
 
 	uc *biz.TodoUsecase
 }
 
-// NewTodoService new a todo service.
 func NewTodoService(uc *biz.TodoUsecase) *TodoService {
 	return &TodoService{uc: uc}
 }
 
-// CreateTodo creates a todo item.
 func (s *TodoService) CreateTodo(ctx context.Context, req *v1.CreateTodoRequest) (*v1.Todo, error) {
 	todo, err := s.uc.CreateTodo(ctx, convertTodo(req.GetTodo()))
 	if err != nil {
@@ -43,7 +40,6 @@ func (s *TodoService) CreateTodo(ctx context.Context, req *v1.CreateTodoRequest)
 	return convertTodoReply(todo), nil
 }
 
-// GetTodo returns a todo item by ID.
 func (s *TodoService) GetTodo(ctx context.Context, req *v1.GetTodoRequest) (*v1.Todo, error) {
 	id, err := parseTodoID(req.GetId())
 	if err != nil {
@@ -56,7 +52,6 @@ func (s *TodoService) GetTodo(ctx context.Context, req *v1.GetTodoRequest) (*v1.
 	return convertTodoReply(todo), nil
 }
 
-// ListTodos lists todo items.
 func (s *TodoService) ListTodos(ctx context.Context, req *v1.ListTodosRequest) (*v1.TodoSet, error) {
 	declarations, err := filtering.NewDeclarations(
 		filtering.DeclareStandardFunctions(),
@@ -109,7 +104,6 @@ func (s *TodoService) ListTodos(ctx context.Context, req *v1.ListTodosRequest) (
 	return set, nil
 }
 
-// UpdateTodo updates a todo item.
 func (s *TodoService) UpdateTodo(ctx context.Context, req *v1.UpdateTodoRequest) (*v1.Todo, error) {
 	if req.GetTodo().GetId() == "" || req.GetUpdateMask() == nil || len(req.GetUpdateMask().GetPaths()) == 0 {
 		return nil, biz.ErrTodoInvalidArgument
@@ -126,7 +120,6 @@ func (s *TodoService) UpdateTodo(ctx context.Context, req *v1.UpdateTodoRequest)
 	return convertTodoReply(todo), nil
 }
 
-// DeleteTodo soft-deletes a todo item.
 func (s *TodoService) DeleteTodo(ctx context.Context, req *v1.DeleteTodoRequest) (*emptypb.Empty, error) {
 	id, err := parseTodoID(req.GetId())
 	if err != nil {
@@ -138,7 +131,6 @@ func (s *TodoService) DeleteTodo(ctx context.Context, req *v1.DeleteTodoRequest)
 	return &emptypb.Empty{}, nil
 }
 
-// WatchTodos streams todo snapshots from the server to the client.
 func (s *TodoService) WatchTodos(req *v1.WatchTodosRequest, stream v1.TodoService_WatchTodosServer) error {
 	declarations, err := filtering.NewDeclarations(
 		filtering.DeclareStandardFunctions(),
@@ -187,7 +179,6 @@ func (s *TodoService) WatchTodos(req *v1.WatchTodosRequest, stream v1.TodoServic
 	return nil
 }
 
-// SyncTodos exchanges todo changes in both directions.
 func (s *TodoService) SyncTodos(stream v1.TodoService_SyncTodosServer) error {
 	for {
 		req, err := stream.Recv()

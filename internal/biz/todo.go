@@ -14,9 +14,7 @@ import (
 )
 
 var (
-	// ErrTodoNotFound is returned when a todo does not exist.
-	ErrTodoNotFound = errors.NotFound(v1.ErrorReason_TODO_NOT_FOUND.String(), "todo not found")
-	// ErrTodoInvalidArgument is returned when a todo request is invalid.
+	ErrTodoNotFound        = errors.NotFound(v1.ErrorReason_TODO_NOT_FOUND.String(), "todo not found")
 	ErrTodoInvalidArgument = errors.BadRequest(v1.ErrorReason_TODO_INVALID_ARGUMENT.String(), "invalid todo argument")
 )
 
@@ -34,7 +32,6 @@ const (
 	TodoStatusDeleted TodoStatus = 2
 )
 
-// Todo is a Todo model.
 type Todo struct {
 	ID        uuid.UUID
 	Title     string
@@ -45,7 +42,6 @@ type Todo struct {
 	UpdatedAt time.Time
 }
 
-// TodoRepo is a todo repo.
 type TodoRepo interface {
 	FindByID(context.Context, uuid.UUID) (*Todo, error)
 	ListTodos(context.Context, ...ListOption) ([]*Todo, error)
@@ -54,10 +50,8 @@ type TodoRepo interface {
 	DeleteTodo(context.Context, uuid.UUID) error
 }
 
-// ListOption configures todo list queries.
 type ListOption func(*ListOptions)
 
-// ListOptions are todo list query options.
 type ListOptions struct {
 	Filter  filtering.Filter
 	OrderBy ordering.OrderBy
@@ -65,45 +59,38 @@ type ListOptions struct {
 	Limit   int
 }
 
-// ListFilter sets a standard AIP filter.
 func ListFilter(filter filtering.Filter) ListOption {
 	return func(o *ListOptions) {
 		o.Filter = filter
 	}
 }
 
-// ListOrderBy sets a standard AIP order_by value.
 func ListOrderBy(orderBy ordering.OrderBy) ListOption {
 	return func(o *ListOptions) {
 		o.OrderBy = orderBy
 	}
 }
 
-// ListOffset sets an offset.
 func ListOffset(offset int) ListOption {
 	return func(o *ListOptions) {
 		o.Offset = offset
 	}
 }
 
-// ListLimit sets a limit.
 func ListLimit(limit int) ListOption {
 	return func(o *ListOptions) {
 		o.Limit = limit
 	}
 }
 
-// TodoUsecase is a Todo usecase.
 type TodoUsecase struct {
 	repo TodoRepo
 }
 
-// NewTodoUsecase new a Todo usecase.
 func NewTodoUsecase(repo TodoRepo) *TodoUsecase {
 	return &TodoUsecase{repo: repo}
 }
 
-// GetTodo returns a todo by ID.
 func (uc *TodoUsecase) GetTodo(ctx context.Context, id uuid.UUID) (*Todo, error) {
 	if id == uuid.Nil {
 		return nil, ErrTodoInvalidArgument
@@ -111,12 +98,10 @@ func (uc *TodoUsecase) GetTodo(ctx context.Context, id uuid.UUID) (*Todo, error)
 	return uc.repo.FindByID(ctx, id)
 }
 
-// ListTodos lists todos.
 func (uc *TodoUsecase) ListTodos(ctx context.Context, opts ...ListOption) ([]*Todo, error) {
 	return uc.repo.ListTodos(ctx, opts...)
 }
 
-// CreateTodo creates a todo.
 func (uc *TodoUsecase) CreateTodo(ctx context.Context, todo *Todo) (*Todo, error) {
 	if err := validateTodo(todo); err != nil {
 		return nil, err
@@ -124,7 +109,6 @@ func (uc *TodoUsecase) CreateTodo(ctx context.Context, todo *Todo) (*Todo, error
 	return uc.repo.CreateTodo(ctx, todo)
 }
 
-// UpdateTodo updates a todo.
 func (uc *TodoUsecase) UpdateTodo(ctx context.Context, todo *Todo) (*Todo, error) {
 	if todo == nil || todo.ID == uuid.Nil {
 		return nil, ErrTodoInvalidArgument
@@ -135,7 +119,6 @@ func (uc *TodoUsecase) UpdateTodo(ctx context.Context, todo *Todo) (*Todo, error
 	return uc.repo.UpdateTodo(ctx, todo)
 }
 
-// DeleteTodo soft-deletes a todo.
 func (uc *TodoUsecase) DeleteTodo(ctx context.Context, id uuid.UUID) error {
 	if id == uuid.Nil {
 		return ErrTodoInvalidArgument

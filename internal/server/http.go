@@ -12,7 +12,6 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// NewHTTPServer new an HTTP server.
 func NewHTTPServer(c *conf.Server, todo *service.TodoService) *http.Server {
 	var opts = []http.ServerOption{
 		http.Middleware(

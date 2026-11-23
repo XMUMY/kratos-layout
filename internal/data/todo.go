@@ -32,7 +32,6 @@ type todoRepo struct {
 	data *Data
 }
 
-// NewTodoRepo creates a new TodoRepo instance.
 func NewTodoRepo(data *Data) biz.TodoRepo {
 	return &todoRepo{data: data}
 }

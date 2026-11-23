@@ -11,7 +11,6 @@ import (
 	"github.com/google/wire"
 )
 
-// ProviderSet is data providers.
 var ProviderSet = wire.NewSet(NewData, NewTodoRepo)
 
 // Data holds the long-lived storage clients shared by repos.
