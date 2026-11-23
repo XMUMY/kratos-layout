@@ -21,7 +21,7 @@ api:
 .PHONY: build
 # build
 build:
-	mkdir -p bin/ && go build -ldflags "-X main.Version=$(VERSION)" -o ./bin/ ./...
+	go build -ldflags "-X main.Version=$(VERSION)" -o ./bin/ ./...
 
 .PHONY: generate
 # generate
@@ -31,10 +31,7 @@ generate:
 
 .PHONY: all
 # generate all
-all:
-	make api
-	make config
-	make generate
+all: api config generate
 
 # show help
 help:
