@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package todo.v1;
+package xmus.service.id;
 
 option go_package = "github.com/go-kratos/kratos-layout/api/todo/v1;v1";
 

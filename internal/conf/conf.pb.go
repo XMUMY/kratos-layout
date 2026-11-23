@@ -443,14 +443,13 @@ var File_conf_conf_proto protoreflect.FileDescriptor
 
 const file_conf_conf_proto_rawDesc = "" +
 	"\n" +
-	"\x0fconf/conf.proto\x12\n" +
-	"kratos.api\x1a\x1egoogle/protobuf/duration.proto\"]\n" +
-	"\tBootstrap\x12*\n" +
-	"\x06server\x18\x01 \x01(\v2\x12.kratos.api.ServerR\x06server\x12$\n" +
-	"\x04data\x18\x02 \x01(\v2\x10.kratos.api.DataR\x04data\"\xb8\x02\n" +
-	"\x06Server\x12+\n" +
-	"\x04http\x18\x01 \x01(\v2\x17.kratos.api.Server.HTTPR\x04http\x12+\n" +
-	"\x04grpc\x18\x02 \x01(\v2\x17.kratos.api.Server.GRPCR\x04grpc\x1ai\n" +
+	"\x0fconf/conf.proto\x12\x0fxmus.service.id\x1a\x1egoogle/protobuf/duration.proto\"g\n" +
+	"\tBootstrap\x12/\n" +
+	"\x06server\x18\x01 \x01(\v2\x17.xmus.service.id.ServerR\x06server\x12)\n" +
+	"\x04data\x18\x02 \x01(\v2\x15.xmus.service.id.DataR\x04data\"\xc2\x02\n" +
+	"\x06Server\x120\n" +
+	"\x04http\x18\x01 \x01(\v2\x1c.xmus.service.id.Server.HTTPR\x04http\x120\n" +
+	"\x04grpc\x18\x02 \x01(\v2\x1c.xmus.service.id.Server.GRPCR\x04grpc\x1ai\n" +
 	"\x04HTTP\x12\x18\n" +
 	"\anetwork\x18\x01 \x01(\tR\anetwork\x12\x12\n" +
 	"\x04addr\x18\x02 \x01(\tR\x04addr\x123\n" +
@@ -458,10 +457,10 @@ const file_conf_conf_proto_rawDesc = "" +
 	"\x04GRPC\x12\x18\n" +
 	"\anetwork\x18\x01 \x01(\tR\anetwork\x12\x12\n" +
 	"\x04addr\x18\x02 \x01(\tR\x04addr\x123\n" +
-	"\atimeout\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\atimeout\"\x96\x03\n" +
-	"\x04Data\x125\n" +
-	"\bdatabase\x18\x01 \x01(\v2\x19.kratos.api.Data.DatabaseR\bdatabase\x12,\n" +
-	"\x05redis\x18\x02 \x01(\v2\x16.kratos.api.Data.RedisR\x05redis\x1as\n" +
+	"\atimeout\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\atimeout\"\xa0\x03\n" +
+	"\x04Data\x12:\n" +
+	"\bdatabase\x18\x01 \x01(\v2\x1e.xmus.service.id.Data.DatabaseR\bdatabase\x121\n" +
+	"\x05redis\x18\x02 \x01(\v2\x1b.xmus.service.id.Data.RedisR\x05redis\x1as\n" +
 	"\bDatabase\x12\x16\n" +
 	"\x06driver\x18\x01 \x01(\tR\x06driver\x12\x16\n" +
 	"\x06source\x18\x02 \x01(\tR\x06source\x12\x14\n" +
@@ -487,26 +486,26 @@ func file_conf_conf_proto_rawDescGZIP() []byte {
 
 var file_conf_conf_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_conf_conf_proto_goTypes = []any{
-	(*Bootstrap)(nil),           // 0: kratos.api.Bootstrap
-	(*Server)(nil),              // 1: kratos.api.Server
-	(*Data)(nil),                // 2: kratos.api.Data
-	(*Server_HTTP)(nil),         // 3: kratos.api.Server.HTTP
-	(*Server_GRPC)(nil),         // 4: kratos.api.Server.GRPC
-	(*Data_Database)(nil),       // 5: kratos.api.Data.Database
-	(*Data_Redis)(nil),          // 6: kratos.api.Data.Redis
+	(*Bootstrap)(nil),           // 0: xmus.service.id.Bootstrap
+	(*Server)(nil),              // 1: xmus.service.id.Server
+	(*Data)(nil),                // 2: xmus.service.id.Data
+	(*Server_HTTP)(nil),         // 3: xmus.service.id.Server.HTTP
+	(*Server_GRPC)(nil),         // 4: xmus.service.id.Server.GRPC
+	(*Data_Database)(nil),       // 5: xmus.service.id.Data.Database
+	(*Data_Redis)(nil),          // 6: xmus.service.id.Data.Redis
 	(*durationpb.Duration)(nil), // 7: google.protobuf.Duration
 }
 var file_conf_conf_proto_depIdxs = []int32{
-	1,  // 0: kratos.api.Bootstrap.server:type_name -> kratos.api.Server
-	2,  // 1: kratos.api.Bootstrap.data:type_name -> kratos.api.Data
-	3,  // 2: kratos.api.Server.http:type_name -> kratos.api.Server.HTTP
-	4,  // 3: kratos.api.Server.grpc:type_name -> kratos.api.Server.GRPC
-	5,  // 4: kratos.api.Data.database:type_name -> kratos.api.Data.Database
-	6,  // 5: kratos.api.Data.redis:type_name -> kratos.api.Data.Redis
-	7,  // 6: kratos.api.Server.HTTP.timeout:type_name -> google.protobuf.Duration
-	7,  // 7: kratos.api.Server.GRPC.timeout:type_name -> google.protobuf.Duration
-	7,  // 8: kratos.api.Data.Redis.read_timeout:type_name -> google.protobuf.Duration
-	7,  // 9: kratos.api.Data.Redis.write_timeout:type_name -> google.protobuf.Duration
+	1,  // 0: xmus.service.id.Bootstrap.server:type_name -> xmus.service.id.Server
+	2,  // 1: xmus.service.id.Bootstrap.data:type_name -> xmus.service.id.Data
+	3,  // 2: xmus.service.id.Server.http:type_name -> xmus.service.id.Server.HTTP
+	4,  // 3: xmus.service.id.Server.grpc:type_name -> xmus.service.id.Server.GRPC
+	5,  // 4: xmus.service.id.Data.database:type_name -> xmus.service.id.Data.Database
+	6,  // 5: xmus.service.id.Data.redis:type_name -> xmus.service.id.Data.Redis
+	7,  // 6: xmus.service.id.Server.HTTP.timeout:type_name -> google.protobuf.Duration
+	7,  // 7: xmus.service.id.Server.GRPC.timeout:type_name -> google.protobuf.Duration
+	7,  // 8: xmus.service.id.Data.Redis.read_timeout:type_name -> google.protobuf.Duration
+	7,  // 9: xmus.service.id.Data.Redis.write_timeout:type_name -> google.protobuf.Duration
 	10, // [10:10] is the sub-list for method output_type
 	10, // [10:10] is the sub-list for method input_type
 	10, // [10:10] is the sub-list for extension type_name

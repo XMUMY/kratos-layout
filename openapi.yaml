@@ -23,7 +23,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/todo.v1.Todo'
+                            $ref: '#/components/schemas/xmus.service.id.Todo'
                 required: true
             responses:
                 "200":
@@ -31,7 +31,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/todo.v1.Todo'
+                                $ref: '#/components/schemas/xmus.service.id.Todo'
     /v1/todos/list:
         get:
             tags:
@@ -87,7 +87,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/todo.v1.TodoSet'
+                                $ref: '#/components/schemas/xmus.service.id.TodoSet'
     /v1/todos/sync:
         post:
             tags:
@@ -102,7 +102,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/todo.v1.SyncTodoRequest'
+                            $ref: '#/components/schemas/xmus.service.id.SyncTodoRequest'
                 required: true
             responses:
                 "200":
@@ -110,7 +110,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/todo.v1.TodoEvent'
+                                $ref: '#/components/schemas/xmus.service.id.TodoEvent'
     /v1/todos/update:
         put:
             tags:
@@ -135,7 +135,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/todo.v1.Todo'
+                            $ref: '#/components/schemas/xmus.service.id.Todo'
                 required: true
             responses:
                 "200":
@@ -143,7 +143,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/todo.v1.Todo'
+                                $ref: '#/components/schemas/xmus.service.id.Todo'
     /v1/todos/watch:
         get:
             tags:
@@ -183,7 +183,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/todo.v1.TodoEvent'
+                                $ref: '#/components/schemas/xmus.service.id.TodoEvent'
     /v1/todos/{id}:
         get:
             tags:
@@ -205,7 +205,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/todo.v1.Todo'
+                                $ref: '#/components/schemas/xmus.service.id.Todo'
         delete:
             tags:
                 - TodoService
@@ -227,7 +227,7 @@ paths:
                     content: {}
 components:
     schemas:
-        todo.v1.SyncTodoRequest:
+        xmus.service.id.SyncTodoRequest:
             type: object
             properties:
                 action:
@@ -235,7 +235,7 @@ components:
                     description: The operation to perform. One of `create`, `update`, or `delete`.
                 todo:
                     allOf:
-                        - $ref: '#/components/schemas/todo.v1.Todo'
+                        - $ref: '#/components/schemas/xmus.service.id.Todo'
                     description: Payload for `create` and `update` actions. Ignored for `delete`.
                 id:
                     type: string
@@ -249,7 +249,7 @@ components:
             description: |-
                 SyncTodoRequest is a single client message in the SyncTodos bidirectional
                  stream. The action field selects which operation to perform on the server.
-        todo.v1.Todo:
+        xmus.service.id.Todo:
             type: object
             properties:
                 id:
@@ -279,7 +279,7 @@ components:
                          item to TODO_STATUS_DELETED.
                     format: enum
             description: Todo is the canonical representation of a todo item.
-        todo.v1.TodoEvent:
+        xmus.service.id.TodoEvent:
             type: object
             properties:
                 action:
@@ -287,7 +287,7 @@ components:
                     description: The change that occurred. One of `created`, `updated`, or `deleted`.
                 todo:
                     allOf:
-                        - $ref: '#/components/schemas/todo.v1.Todo'
+                        - $ref: '#/components/schemas/xmus.service.id.Todo'
                     description: |-
                         The todo item after the change. For `deleted` events only the id field
                          is guaranteed to be populated.
@@ -298,13 +298,13 @@ components:
             description: |-
                 TodoEvent is a server-sent message describing a change to a todo item.
                  It is emitted by both WatchTodos and SyncTodos streams.
-        todo.v1.TodoSet:
+        xmus.service.id.TodoSet:
             type: object
             properties:
                 todos:
                     type: array
                     items:
-                        $ref: '#/components/schemas/todo.v1.Todo'
+                        $ref: '#/components/schemas/xmus.service.id.Todo'
                     description: The page of todo items in the order requested by ListTodosRequest.order_by.
                 nextPageToken:
                     type: string
