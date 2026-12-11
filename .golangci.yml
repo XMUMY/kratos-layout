@@ -1,0 +1,120 @@
+version: "2"
+
+formatters:
+  enable:
+    - gci
+    - gofumpt
+    - golines
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule
+    gofumpt:
+      extra:
+        group-params: true
+    golines:
+      max-len: 120
+      shorten-comments: true
+
+linters:
+  enable:
+    # Bug prevention & resource leaks
+    - bodyclose
+    - durationcheck
+    - fatcontext
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
+
+    # Error handling
+    - errname
+    - errorlint
+    - nilerr
+    - nilnesserr
+
+    # Security & dependency control
+    - depguard
+    - gosec
+
+    # Code quality, style & conventions
+    - gocritic
+    - gocyclo
+    - misspell
+    - nolintlint
+    - revive
+    - sloglint
+    - unconvert
+    - unparam
+    - whitespace
+
+    # Go modernization & testing
+    - copyloopvar
+    - intrange
+    - modernize
+    - usetesting
+  settings:
+    depguard:
+      rules:
+        service-layer:
+          files:
+            - "**/internal/service/**"
+          deny:
+            - pkg: github.com/go-kratos/kratos-layout/internal/data
+              desc: service layer must not import data; depend on biz instead
+            - pkg: entgo.io/ent
+              desc: storage drivers must stay inside internal/data
+            - pkg: database/sql
+              desc: storage drivers must stay inside internal/data
+        biz-layer:
+          files:
+            - "**/internal/biz/**"
+          deny:
+            - pkg: github.com/go-kratos/kratos-layout/internal/service
+              desc: biz layer must not import service
+            - pkg: github.com/go-kratos/kratos-layout/internal/data
+              desc: biz layer must not import data; declare a repo interface instead
+            - pkg: entgo.io/ent
+              desc: domain layer must stay storage-agnostic
+            - pkg: database/sql
+              desc: domain layer must stay storage-agnostic
+            - pkg: google.golang.org/grpc
+              desc: domain layer must stay transport-agnostic
+        data-layer:
+          files:
+            - "**/internal/data/**"
+          deny:
+            - pkg: github.com/go-kratos/kratos-layout/internal/service
+              desc: data layer must not import service
+            - pkg: github.com/go-kratos/kratos-layout/api
+              desc: data layer must speak DO/PO, never API DTOs
+        server-layer:
+          files:
+            - "**/internal/server/**"
+          deny:
+            - pkg: github.com/go-kratos/kratos-layout/internal/data
+              desc: server layer wires transport and services, never data directly
+            - pkg: entgo.io/ent
+              desc: storage drivers must stay inside internal/data
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+        - shadow
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    presets:
+      - comments
+      - common-false-positives
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

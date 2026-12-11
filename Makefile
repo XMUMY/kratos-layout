@@ -7,6 +7,7 @@ VERSION=$(shell git describe --tags --always)
 init:
 	go install github.com/google/wire/cmd/wire@latest
 	go install github.com/bufbuild/buf/cmd/buf@latest
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 
 .PHONY: config
 # generate internal proto
